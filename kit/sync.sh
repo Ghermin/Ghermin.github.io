@@ -27,6 +27,7 @@ for dest in \
   averse/ui/playground.css \
   blindtest-de-fin-de-soiree/site/playground.css \
   camtel/docs/playground.css \
+  classeur/css/playground.css \
   dream-dps-meter/docs/playground.css \
   impression-locale/docs/playground.css \
   jus/docs/playground.css \

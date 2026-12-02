@@ -291,6 +291,11 @@ const TARGETS = {
     write(path.join(root, 'assets', 'icon.ico'), ico(icon)); // icône de l'exe, embarquée par build.ps1
     write(path.join(root, 'assets', 'icon-256.png'), png(variant(icon), 256).asPng()); // README
   },
+  classeur(icon) {
+    web(icon, P('classeur-tcg', 'icons'), {
+      i192: 'icon-192.png', i512: 'icon-512.png', mask512: 'icon-maskable-512.png',
+    });
+  },
   'mots-fleches'(icon) {
     web(icon, P('mots-fleches', 'icons'), {
       i192: 'icon-192.png', i512: 'icon-512.png', mask512: 'icon-maskable-512.png',
@@ -372,6 +377,7 @@ const TAGLINES = {
   camtel: 'Ton téléphone Android devient une webcam pour Windows, en Wi-Fi ou en USB',
   'no-noob-no-arnaque': 'Diagnostic OBD-II dans le navigateur, pour vérifier ce que dit le garagiste',
   'la-quittance': 'Les quittances de loyer en PDF, envoyées chaque mois depuis le téléphone',
+  classeur: 'Le classeur de tes cartes Genius Invokation, avec leurs reflets holo',
 };
 
 function browser() {
