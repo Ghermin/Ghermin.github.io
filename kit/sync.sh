@@ -39,7 +39,8 @@ do
   repo=${dest%%/*}
   dir=$(local_dir "$repo")
   if [ -n "$dir" ] && [ -d "$dir/$(dirname "${dest#*/}")" ]; then
-    cp playground.css "$dir/${dest#*/}"
+    # toujours en LF, même si la copie de travail du kit est en CRLF (Windows)
+    tr -d '\r' < playground.css > "$dir/${dest#*/}"
     echo "ok  $dest  ($(basename "$dir"))"
   else
     echo "--  $dest (projet absent)"

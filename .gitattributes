@@ -1,0 +1,4 @@
+# Le kit est recopié tel quel dans chaque projet (kit/sync.sh) : toujours en fins de ligne LF,
+# sinon les projets qui imposent LF le voient modifié sans qu'il ait changé.
+kit/playground.css text eol=lf
+*.sh text eol=lf
