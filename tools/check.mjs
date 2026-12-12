@@ -1,6 +1,7 @@
 // Vérifie que la vitrine est cohérente : la checklist « Ajouter un projet » du CLAUDE.md.
 // Usage : node tools/check.mjs             (fichiers seulement, hors ligne)
-//         node tools/check.mjs --en-ligne  (en plus : chaque page de projet répond et ramène au playground)
+//         node tools/check.mjs --en-ligne  (en plus : chaque page de projet répond, ramène au playground
+//                                           et a de quoi faire un aperçu de lien ; Node 18+)
 // Lancé par .github/workflows/verifier.yml à chaque push et chaque lundi.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -119,6 +120,18 @@ for (const m of page404.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
 // ------------------------------------------------------------- en ligne
 
 if (process.argv.includes('--en-ligne')) {
+  if (typeof fetch !== 'function') {
+    console.error(`--en-ligne : il faut Node 18 ou plus récent (ici : ${process.version}).`);
+    process.exit(1);
+  }
+  // Contenu d'une balise <meta name|property="…"> ou <link rel="…">, quel que soit l'ordre de ses attributs.
+  const tag = (page, name) => {
+    for (const [t] of page.matchAll(/<(?:meta|link)\b[^>]*>/gi)) {
+      if (!new RegExp(`\\b(?:name|property|rel)=["']${name}["']`, 'i').test(t)) continue;
+      return (t.match(/\b(?:content|href)=["']([^"']*)["']/i) || [])[1] ?? '';
+    }
+    return null;
+  };
   const get = async (url) => {
     for (let essai = 1; ; essai++) {
       try {
@@ -135,6 +148,16 @@ if (process.argv.includes('--en-ligne')) {
     if (page.status !== 200) return fail(`${c.url} : HTTP ${page.status}`);
     if (!page.text.includes('pg-strip')) fail(`${c.url} : pas de bandeau pg-strip`);
     if (!page.text.includes(HOME)) fail(`${c.url} : aucun lien vers ${HOME}`);
+    // De quoi faire un aperçu quand on partage le lien.
+    if (!tag(page.text, 'description')) fail(`${c.url} : pas de <meta name="description">`);
+    if (!tag(page.text, 'twitter:card')) fail(`${c.url} : pas de <meta name="twitter:card">`);
+    const image = tag(page.text, 'og:image');
+    if (!image) fail(`${c.url} : pas de <meta property="og:image">`);
+    else if (!image.startsWith(c.url)) fail(`${c.url} : og:image doit être une adresse complète sous cette page (trouvé : ${image})`);
+    else if ((await get(image)).status !== 200) fail(`${c.url} : og:image introuvable (${image})`);
+    // Facultative (une appli qui garde un état dans son adresse n'en met pas) ; présente, elle doit être la bonne.
+    const canonical = tag(page.text, 'canonical');
+    if (canonical !== null && canonical !== c.url) fail(`${c.url} : rel="canonical" pointe ailleurs (${canonical})`);
     if (c.code) {
       const repo = await get(`https://github.com/Ghermin/${c.code}`);
       if (repo.status !== 200) fail(`github.com/Ghermin/${c.code} : HTTP ${repo.status}`);

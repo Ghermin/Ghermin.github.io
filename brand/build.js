@@ -380,6 +380,18 @@ const TAGLINES = {
   classeur: 'Le classeur de tes cartes Genius Invokation, avec leurs reflets holo',
 };
 
+// Pages qui prennent cette image comme aperçu de partage (og:image) : --social l'y recopie en og.png.
+// Les autres pages ont la leur (capture d'écran, icône).
+const OG_COPIES = {
+  according: P('according', 'og.png'),
+  blindtest: P('blindtest-de-fin-de-soiree', 'site', 'og.png'), // puis « npm run pages »
+  'impression-locale': P('printer-where', 'docs', 'og.png'),
+  'la-quittance': P('la-quittance', 'og.png'),
+  'mots-fleches': P('mots-fleches', 'og.png'),
+  'no-noob-no-arnaque': P('no-noob-no-arnaque', 'public', 'og.png'),
+  classeur: P('classeur-tcg', 'og.png'),
+};
+
 function browser() {
   const found = [
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -444,6 +456,7 @@ function social(only) {
       '--window-size=1280,640', `--screenshot=${out}`, 'file:///' + file.replace(/\\/g, '/'),
     ], { stdio: 'ignore' });
     written.push(path.relative(PROJECTS, out));
+    if (OG_COPIES[id] && fs.existsSync(path.dirname(OG_COPIES[id]))) write(OG_COPIES[id], fs.readFileSync(out));
   }
   fs.rmSync(tmp, { recursive: true, force: true });
 }

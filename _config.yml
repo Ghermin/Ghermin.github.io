@@ -1,0 +1,9 @@
+# GitHub Pages publie tout le dépôt : on en retire ce qui ne sert qu'à le fabriquer
+# (outils, sources des icônes, notes). Rien d'autre n'est réglé ici : le site reste du HTML et du CSS tels quels.
+exclude:
+  - brand
+  - tools
+  - kit/sync.sh
+  - CLAUDE.md
+  - README.md
+  - LICENSE

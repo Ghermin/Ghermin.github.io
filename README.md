@@ -17,7 +17,9 @@ node tools/check.mjs             # hors ligne
 node tools/check.mjs --en-ligne  # en plus : chaque page de projet répond et ramène ici (Node 18+)
 ```
 
-La CI (`.github/workflows/verifier.yml`) lance la version en ligne à chaque push et chaque lundi : un badge « nouveau » de plus de 30 jours ou une page de projet cassée la fait échouer.
+La CI (`.github/workflows/verifier.yml`) lance la version en ligne à chaque push et chaque lundi : un badge « nouveau » de plus de 30 jours, une page de projet cassée ou sans aperçu de lien (description, image, carte Twitter) la fait échouer.
+
+La ligne « mis à jour le … » de chaque carte est écrite chaque matin par `.github/workflows/dates.yml` (`node tools/dates.mjs`, Node 18+) : dernière release ou dernier commit qui touche l'appli.
 
 Le filtre par plateforme marche sans script (boutons radio et `:has()`), la page a une CSP sans aucun script. `404.html` sert pour les adresses inconnues hors des projets (sous `/jus/…`, c'est la 404 du projet ou celle de GitHub).
 

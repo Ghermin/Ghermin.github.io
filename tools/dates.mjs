@@ -2,7 +2,7 @@
 // (et sa version quand la dernière release en a une), en HTML statique : la page reste sans script.
 //
 // Usage : GITHUB_TOKEN=… node tools/dates.mjs     (sans jeton : 60 requêtes / heure, ça peut suffire)
-// La CI (.github/workflows/dates.yml) le lance chaque jour et commite si une date a changé.
+// La CI (.github/workflows/dates.yml) le lance chaque jour et commite si une date a changé. Node 18+.
 //
 // Date retenue : la plus récente entre la dernière release (hors brouillons et préversions) et le
 // dernier commit de la branche principale qui touche l'appli elle-même. Ne comptent pas : licence,
@@ -10,6 +10,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+if (typeof fetch !== 'function') {
+  console.error(`Il faut Node 18 ou plus récent (ici : ${process.version}).`);
+  process.exit(1);
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX = path.join(ROOT, 'index.html');
