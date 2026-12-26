@@ -29,6 +29,7 @@ for dest in \
   camtel/docs/playground.css \
   classeur/css/playground.css \
   dream-dps-meter/docs/playground.css \
+  eprouvette/css/playground.css \
   impression-locale/docs/playground.css \
   jus/docs/playground.css \
   la-quittance/css/playground.css \

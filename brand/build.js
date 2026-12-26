@@ -301,6 +301,13 @@ const TARGETS = {
       i192: 'icon-192.png', i512: 'icon-512.png', mask512: 'icon-maskable-512.png',
     });
   },
+  eprouvette(icon) {
+    const root = P('eprouvette');
+    web(icon, path.join(root, 'icons'), {
+      ico: null, i192: 'icon-192.png', i512: 'icon-512.png', mask512: 'icon-maskable-512.png',
+    });
+    android(icon, path.join(root, 'android', 'app', 'src', 'main', 'res'));
+  },
 };
 
 // Les icônes des cartes du playground.
@@ -378,6 +385,7 @@ const TAGLINES = {
   'no-noob-no-arnaque': 'Diagnostic OBD-II dans le navigateur, pour vérifier ce que dit le garagiste',
   'la-quittance': 'Les quittances de loyer en PDF, envoyées chaque mois depuis le téléphone',
   classeur: 'Le classeur de tes cartes Genius Invokation, avec leurs reflets holo',
+  eprouvette: 'Les tests d\'eau d\'aquarium JBL, lus par l\'appareil photo du téléphone',
 };
 
 // Pages qui prennent cette image comme aperçu de partage (og:image) : --social l'y recopie en og.png.
@@ -390,6 +398,7 @@ const OG_COPIES = {
   'mots-fleches': P('mots-fleches', 'og.png'),
   'no-noob-no-arnaque': P('no-noob-no-arnaque', 'public', 'og.png'),
   classeur: P('classeur-tcg', 'og.png'),
+  eprouvette: P('eprouvette', 'og.png'),
 };
 
 function browser() {
